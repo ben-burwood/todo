@@ -63,7 +63,7 @@ import Entry from "@/components/Entry.vue";
 import Todo from "@/components/Todo.vue";
 import ThemeSwitcher from "@/components/ThemeSwitcher.vue";
 import { SERVER_URL } from "@/main";
-import { apiFetch, AuthRedirectError } from "@/services/api";
+import { apiFetch } from "@/services/api";
 import * as offlineQueue from "@/services/offlineQueue";
 import * as todosCache from "@/services/todosCache";
 import { useOnline } from "@/composables/useOnline";
@@ -106,7 +106,6 @@ async function fetchTodos() {
         todosCache.save(fresh);
         todos.value = mergePending(fresh);
     } catch (error: any) {
-        if (error instanceof AuthRedirectError) return;
         if (!online.value) {
             // Offline — cached list (already in todos.value) is the best we have.
             return;
@@ -150,7 +149,6 @@ async function toggleCompleted(uuid: string) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         await fetchTodos();
     } catch (error: any) {
-        if (error instanceof AuthRedirectError) return;
         errorMessage.value = `Error: Toggling Complete : ${error.message}`;
     }
 }
@@ -165,7 +163,6 @@ async function updateTodo(uuid: string, updatedTodo: string) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         await fetchTodos();
     } catch (error: any) {
-        if (error instanceof AuthRedirectError) return;
         errorMessage.value = `Error: Updating Todo : ${error.message}`;
     }
 }
@@ -179,7 +176,6 @@ async function deleteTodo(uuid: string) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         await fetchTodos();
     } catch (error: any) {
-        if (error instanceof AuthRedirectError) return;
         errorMessage.value = `Error: Deleting Todo : ${error.message}`;
     }
 }
@@ -190,7 +186,6 @@ async function clearCompleted() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         await fetchTodos();
     } catch (error: any) {
-        if (error instanceof AuthRedirectError) return;
         errorMessage.value = `Error: Clearing Completed : ${error.message}`;
     }
 }
