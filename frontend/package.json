@@ -17,7 +17,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "linkify-it": "^6.1.0",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "theme-change": "^3.0.4",
     "vue": "^3.5.46"
   },
