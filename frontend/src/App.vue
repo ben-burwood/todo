@@ -1,16 +1,18 @@
 <template>
-    <div class="min-h-screen min-w-screen bg-base-200">
-        <div class="absolute top-4 right-4 hidden md:flex items-center gap-2">
+    <div class="relative min-h-screen bg-base-200">
+        <div class="fixed top-4 right-4 z-20 hidden md:flex items-center gap-2">
             <span v-if="!online" class="badge badge-warning">Offline</span>
             <span v-else-if="pendingCount > 0" class="badge badge-info">Syncing {{ pendingCount }}…</span>
             <ThemeSwitcher />
         </div>
 
-        <div class="flex flex-col items-center justify-center p-5 w-full max-w-lg mx-auto">
-            <h1 class="text-4xl font-bold hidden md:block">ToDo</h1>
+        <div class="flex flex-col items-center justify-center px-5 pb-5 w-full max-w-lg mx-auto">
+            <div class="sticky top-0 z-10 flex flex-col items-center w-full pt-5 bg-base-200">
+                <h1 class="text-4xl font-bold hidden md:block">ToDo</h1>
 
-            <Entry @add="addTodo" class="mt-5 w-full" />
-            <div class="divider"></div>
+                <Entry @add="addTodo" class="mt-5 w-full" />
+                <div class="divider"></div>
+            </div>
 
             <div class="flex flex-col gap-2 w-full">
                 <span v-if="outstandingTodos.length === 0" class="text-4xl text-center">🎉</span>
