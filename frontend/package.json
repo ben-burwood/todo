@@ -22,7 +22,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@tsconfig/node24": "^24.0.4",
+    "@tsconfig/node24": "^24.0.6",
     "@types/node": "^26.6.6",
     "@vite-pwa/assets-generator": "^1.0.0",
     "@vitejs/plugin-vue": "^6.1.2",
