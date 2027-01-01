@@ -15,7 +15,7 @@
     "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "linkify-it": "^6.1.0",
     "tailwindcss": "^4.3.5",
     "theme-change": "^3.0.4",
